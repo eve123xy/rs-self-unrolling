@@ -1,0 +1,17 @@
+numpy==1.26.4
+scipy
+opencv-python-headless==4.10.0.84
+torch>=2.5
+torchvision
+transformers==4.46.3
+tokenizers==0.20.3
+accelerate
+peft==0.21.2
+huggingface-hub
+evo==1.37.1
+pyyaml
+matplotlib
+roma
+einops
+trimesh
+open3d
