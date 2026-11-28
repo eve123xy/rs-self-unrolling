@@ -2,7 +2,7 @@
 Clips of --clip frames at --stride (plus each frame's +1 neighbour for velocity). Metrics vs GT camera poses (Sim3 ATE, RPE-rot).
 Streams: base; self-unroll for readout configs (axis in {row,col}, total readout T in ms, sign) ; gyro-oracle for each config.
 usage: python advio_eval.py --zip data/advio/advio-01.zip --model pi3 --out runs/advio_pi3.jsonl"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, io, json, zipfile, tempfile, numpy as np, cv2, torch
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

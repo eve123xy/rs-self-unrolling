@@ -1,6 +1,6 @@
 """Diagnose cross-model agreement of camera angular velocity (camera frame) on BS-RSC GS frames.
 Prints per-axis correlation and mean ratio between models' omega estimates."""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import sys, glob, numpy as np, cv2, torch
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

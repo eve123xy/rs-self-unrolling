@@ -1,8 +1,7 @@
-"""Held-out seq6-10 comparison: base pi3 (rsvi_pi3) vs per-camera students (stu_rsvi = Kinect-trained, stu2_rsvi = RS-VI-trained).
+"""Held-out seq6-10 comparison: base pi3 (rsvi_pi3) vs per-camera students (stu_rsvi = TUM RGB-D student, stu2_rsvi = RS-VI-trained).
 Mean ate_rel (% of path) over clips that are present in every file."""
-import os, json, sys, numpy as np
-ROOT = os.environ.get('RSU_ROOT', '.')
-R = ROOT + '/runs/'
+import json, sys, numpy as np
+R = 'results/'
 held = {f'dataset-seq{i}' for i in range(6, 11)}
 def load(f):
     d = {}

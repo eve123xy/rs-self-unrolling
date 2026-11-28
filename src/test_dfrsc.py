@@ -1,6 +1,6 @@
 """Sanity check of the DFRSC wrapper: synthetic RS (gyro omega x mult) on GS cam0 triplets of TUM RS-VI.
 PSNR to the true GS middle frame: raw RS vs DFRSC (3 ckpts) vs gyro unwarp. Also saves one example."""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import sys, numpy as np, cv2, yaml
 sys.path.insert(0, ROOT + '/src')
 from rs_eval import load_cam, undist_maps, load_gyro, rs_unwarp

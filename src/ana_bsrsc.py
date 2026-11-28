@@ -15,7 +15,8 @@ per = {m: max(dl, key=lambda k: np.mean([gain(r, k) for r in R[m].values()])) fo
 cons = max(dl, key=G.get)
 print('n seqs', {m: len(R[m]) for m in models}); print('consensus gains', {k: f'{100*v:+.1f}%' for k, v in G.items()}, '->', cons, '| single-model picks', per)
 print(f"{'model':6s} {'stream':10s} ATE%   RPEr   AbsRel  d1")
-for m in models:
-    for k, lab in [('d0', 'raw RS'), (cons, 'ours'), ('dfrsc', 'DFRSC')] + [(k, 'grid ' + k) for k in dl if k not in ('d0', cons)]:
+for m in models + [m for m in ['cut3r'] if m in R]:  # CUT3R (streaming) is evaluated at the consensus of the multi-view models
+    keys = next(iter(R[m].values()))
+    for k, lab in [('d0', 'raw RS'), (cons, 'ours'), ('dfrsc', 'DFRSC')] + [(k, 'grid ' + k) for k in dl if k not in ('d0', cons) and k in keys]:
         g = lambda x: np.mean([r[k][x] for r in R[m].values()])
         print(f"{m:6s} {lab:10s} {100*g('ate_rel'):.2f}  {g('rpe_rot'):.3f}  {g('absrel'):.4f}  {g('d1'):.3f}")

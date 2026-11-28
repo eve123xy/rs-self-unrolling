@@ -2,7 +2,7 @@
 make_targets.py (teacher = frozen model + dense self-unrolling; targets on the raw RS pixel grid), plus fisheye calib so the
 student loader can undistort identically.
 usage: python make_targets_rsvi.py --seq data/tumrs/dataset-seq1 --model pi3 --out data/distill_rsvi/seq1.npz"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, numpy as np, cv2, torch, yaml
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

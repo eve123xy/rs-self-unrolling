@@ -3,14 +3,8 @@ __pycache__/
 runs/
 ckpt/
 repos/
-data/
+data/*
+!data/README.md
 logs/
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.bbl
-paper/*.blg
-paper/*.fls
-paper/*.fdb_latexmk
-paper/*.synctex.gz
+figures/out/
 *.tmp

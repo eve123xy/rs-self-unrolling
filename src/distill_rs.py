@@ -3,7 +3,7 @@ Each training sample synthesises RS from the GS frames with a random readout tim
 teacher's own), and the target of every RS pixel is the teacher point at the GS location it was sampled from. A fraction of
 samples uses T_r = 0 (plain GS) so the student stays unchanged on global-shutter input.
 usage: python distill_rs.py --targets data/distill_gs --steps 3000 --out ckpt/pi3_rsd_rand"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, glob, re, time, numpy as np, cv2, torch
 sys.path.insert(0, ROOT + '/src'); sys.path.insert(0, ROOT + '/repos/Pi3')
 from distill import losses

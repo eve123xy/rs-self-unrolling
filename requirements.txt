@@ -1,17 +1,36 @@
+# Python 3.11, CUDA 12.4. Install PyTorch first:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
 numpy==1.26.4
 scipy
 opencv-python-headless==4.10.0.84
-torch>=2.5
-torchvision
+pillow
+imageio
+matplotlib
+tqdm
+einops
+huggingface_hub
+safetensors
+trimesh
+omegaconf
+hydra-core
+timm
+pyyaml
+evo==1.37.1
+natsort
+orjson
+python-box
+plyfile
+e3nn
+jaxtyping
+addict
+pycolmap
+moviepy==1.0.3
+pillow_heif
+xformers==0.0.28.post3
+open3d
 transformers==4.46.3
 tokenizers==0.20.3
 accelerate
-peft==0.21.2
-huggingface-hub
-evo==1.37.1
-pyyaml
-matplotlib
+psutil
 roma
-einops
-trimesh
-open3d
+peft==0.21.2          # self-distillation (LoRA); install with --no-deps

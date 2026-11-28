@@ -1,7 +1,7 @@
 """Learned RS-correction baseline: DFRSC-3F (Cao et al., CVPR 2024), official weights. Three consecutive RS frames
 (t-1, t, t+1) -> GS image of frame t at its middle row. Used as a pre-processing step in front of a frozen 3DFM.
 basicsr is only needed for its registry decorator, so it is stubbed."""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import sys, types, importlib.util, numpy as np, torch, torch.nn.functional as F
 
 _M = {}

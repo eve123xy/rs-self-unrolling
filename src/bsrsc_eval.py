@@ -4,7 +4,7 @@ exposure = RS middle row). Fully calibration-free: K from the model's own point 
 consensus over a grid. Streams: raw RS (d0), self-unrolled RS (d>0, 1 iteration, dense velocity from all 50 frames),
 DFRSC learned correction (optional). Evaluated on every 2nd frame (25 frames).
 usage: python bsrsc_eval.py --model pi3 --split test --out runs/bsrsc_pi3.jsonl [--dfrsc 1]"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, glob, json, numpy as np, cv2, torch
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run, focal_from_local

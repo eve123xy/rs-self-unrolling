@@ -1,6 +1,6 @@
 """Unified wrapper for feed-forward 3D models. run(name, imgs(N,3,H,W) in [0,1]) ->
 dict(local_points (N,H,W,3) camera frame, conf (N,H,W), c2w (N,4,4), K (N,3,3) or None)"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import sys, numpy as np, torch
 sys.path.insert(0, ROOT + '/repos/Pi3')
 sys.path.insert(0, ROOT + '/repos/vggt')

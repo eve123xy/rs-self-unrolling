@@ -1,7 +1,7 @@
 """Dump point clouds + poses for a teaser: one fast clip from TUM RS-VI, reconstructed from GS cam0, RS cam1, RS cam1 self-unrolled.
 All three are Sim(3)-aligned to GT camera centres so they share a frame. Saves a compact npz (subsampled points + colours).
 usage: python dump_teaser.py --seq data/tumrs/dataset-seq9 --s0 300 --model pi3 --out runs/teaser_seq9.npz"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, sys, numpy as np, cv2, torch, yaml
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

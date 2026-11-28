@@ -4,7 +4,7 @@ For each clip we store, on the STUDENT's raw-RS pixel grid (half resolution, flo
   tgt_c2w = teacher's (unrolled) camera poses;  plus frame paths, K, line delay.
 One npz per sequence (inode-frugal).
 usage: python make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_floor --delay 45e-6 --model pi3 --out data/distill/floor.npz"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, json, numpy as np, cv2, torch
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

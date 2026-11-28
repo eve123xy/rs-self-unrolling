@@ -4,7 +4,7 @@ RS inputs are synthesised on the fly at train time with a random readout (distil
 consistent for any velocity estimate.
 usage: python make_targets_gs.py --source rsvi --seqs seq1,seq2 --out data/distill_gs/rsvi.npz
        python make_targets_gs.py --source bsrsc --root data/bsrsc --split train --out data/distill_gs/bsrsc.npz"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, glob, numpy as np, cv2, torch, yaml
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run, focal_from_local

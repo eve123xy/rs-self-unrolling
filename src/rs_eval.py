@@ -2,7 +2,7 @@
 For matched clips (same timestamps) from cam0 / cam1, run model, Sim(3)-align predicted camera centres to GT,
 report ATE (rel. to trajectory length) and mean relative rotation error. Also reports angular speed of each clip.
 usage: python rs_eval.py --seq data/tumrs/dataset-seq1 --model pi3 --clip 16 --stride 2 --out runs/rs_seq1_pi3.jsonl"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, json, glob, numpy as np, cv2, torch, yaml
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

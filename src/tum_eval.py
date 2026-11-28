@@ -1,7 +1,7 @@
 """Self-unrolling on TUM RGB-D (Kinect v1 RGB = rolling shutter, line delay unknown -> sweep).
 Clips of --clip frames (stride --stride) -> Sim(3)-aligned ATE (m), RPE-rot (deg/frame) per line-delay & iteration.
 usage: python tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk --model pi3 --delays 0,20e-6,40e-6,60e-6,80e-6 --out ..."""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, json, numpy as np, cv2
 sys.path.insert(0, ROOT + '/src')
 from unroll import self_unroll, scores

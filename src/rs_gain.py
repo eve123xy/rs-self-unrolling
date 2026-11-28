@@ -2,7 +2,7 @@
 Fixed-point theory: omega_hat' = omega + B (omega - omega_hat)  =>  e' = -B e ; converges iff |B| < 1.
 Uses TUM RS-VI GS cam0 + gyro with synthetic RS (line delay x mult).
 usage: python rs_gain.py --seq data/tumrs/dataset-seq1 --model pi3 --mult 4 --out runs/gain_pi3.jsonl"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, json, numpy as np, cv2, torch, yaml
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

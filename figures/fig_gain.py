@@ -1,8 +1,10 @@
+import os
 """Core-insight figure: residual RS left in the input (injected) vs. the change it causes in the model's own angular-velocity
 estimate. Full leakage would follow the diagonal; 3DFMs stay near zero (bias gain b = slope)."""
 import json, numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import sys; sys.path.insert(0, os.path.dirname(__file__))
 from make_figs import C, INK, INK2
 
 M = [('vggt', 'VGGT', C['orange']), ('pi3', r'$\pi^3$', C['blue']), ('pi3x', 'Pi3X', C['aqua']), ('da3', 'DA3', C['yellow'])]
@@ -26,4 +28,4 @@ ax.set_xlabel(r'residual RS in the input, $\alpha\,\omega$ (rad/s)', fontsize=7.
 ax.set_ylabel(r'$\Delta$ model velocity (rad/s)', fontsize=7.5)
 ax.tick_params(labelsize=6.5)
 ax.legend(fontsize=6.3, frameon=False, loc='lower right', handlelength=1.2)
-fig.tight_layout(); fig.savefig('paper/fig/gain.pdf', bbox_inches='tight'); plt.close(fig); print('ok')
+fig.tight_layout(); os.makedirs('figures/out', exist_ok=True); fig.savefig('figures/out/gain.pdf', bbox_inches='tight'); plt.close(fig); print('ok')

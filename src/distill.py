@@ -1,7 +1,7 @@
 """Self-distillation: make a 3DFM natively RS-robust (single pass, no temporal neighbours) using its own self-unrolled
 predictions on unlabeled RS video as targets. LoRA on attention qkv/proj of encoder + decoder.
 usage: python distill.py --targets data/distill --model pi3 --steps 3000 --out ckpt/pi3_rsdistill"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, glob, time, numpy as np, cv2, torch, torch.nn.functional as F
 sys.path.insert(0, ROOT + '/src'); sys.path.insert(0, ROOT + '/repos/Pi3')
 from unroll import to_t, downscale

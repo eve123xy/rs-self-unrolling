@@ -2,7 +2,7 @@
 ATE (Sim3 rmse), RPE-trans / RPE-rot (delta=1, all_pairs, Sim3, rmse) via evo -- identical settings to pi3 eval branch.
 Methods: base model and training-free self-unrolling at given line delays (+ GT-free depth_cons score).
 usage: python std_eval.py --dataset tum_dyn --model pi3 --delays 0,45e-6,60e-6,75e-6 --out runs/std_tumdyn_pi3.jsonl"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, glob, json, copy, numpy as np, cv2
 sys.path.insert(0, ROOT + '/src')
 from unroll import self_unroll, scores

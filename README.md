@@ -1,129 +1,93 @@
 # 3D Foundation Models Are Blind to Time: Training-Free Rolling-Shutter Self-Unrolling
 
-Code, results and paper source for our CVPR 2027 submission (#27159).
-
-Feed-forward 3D foundation models (VGGT, π³, Pi3X, Depth Anything 3, CUT3R) assume that every frame is captured at a single instant, but most real cameras read the image out row by row with a **rolling shutter (RS)**. This repository contains:
-
-- the measurement of how much RS hurts these models (twin global-/rolling-shutter cameras, dose-response sweeps, standard benchmarks);
-- the analysis of the **dissociation** we find: RS corrupts per-frame geometry, but the models' inter-frame motion stays almost unbiased (measured *bias gain* 0.015–0.054);
-- **self-unrolling**, a training-free correction: read the camera's angular velocity off the model's own poses, undo the row-wise distortion of the inputs, and re-infer; the unknown line delay is self-calibrated by multi-model consensus;
-- comparisons with gyroscope-based correction, optical flow (RAFT) and a learned RS-correction network (DFRSC), and their cascade.
-
-> **Status:** submitted to CVPR 2027. Private repository — please do not distribute.
-
----
-
-## Repository layout
+Code and results for the paper. Feed-forward 3D foundation models (VGGT, π³, Pi3X, Depth Anything 3, CUT3R) treat every
+frame as a global-shutter image, but most cameras read the image out row by row (rolling shutter, RS). We measure how
+much RS hurts these models, show that their inter-frame motion estimate is almost unaffected by RS (bias gain
+b = 0.015–0.054), and use that motion to correct the input: **self-unrolling** reads the angular velocity off the
+model's own poses, rectifies every image row (rotation-only), and runs the same frozen model again. No training, no IMU;
+the unknown line delay is calibrated by cross-view depth consistency pooled over several models (consensus calibration).
 
 ```
-src/                 core method and evaluation code
-  fm_models.py         unified wrapper: run(name, images) -> point maps, confidence, camera-to-world poses
+src/                 method, evaluation and analysis code
+  unroll.py            self-unrolling: velocity from poses, row-wise unwarp (rotation-only / 6-DoF), calibration scores
+  fm_models.py         unified wrapper run(name, images) -> point maps, confidence, camera poses
                        (pi3, pi3x, vggt, da3, cut3r, mapanything, distilled students)
-  unroll.py            self-unrolling: velocity from poses, row-wise unwarp (rotation-only / 6-DoF),
-                       consensus-motion option, calibration scores
-  rs_eval.py           TUM RS-VI twin-camera evaluation (GS / RS / gyro / self-unrolled / DFRSC / cascade)
-  std_eval.py          standard TUM RGB-D / TUM-dynamics / Sintel / Bonn pose protocol (evo)
-  bsrsc_eval.py        BS-RSC real beam-splitter RS/GS evaluation (fully uncalibrated)
-  rs_synth.py          synthetic-RS dose-response sweep
-  rs_gain.py           bias-gain measurement (core analysis)
-  dfrsc_wrap.py        learned RS-correction baseline (DFRSC, CVPR'24, official weights)
-  distill.py           per-camera self-distillation (LoRA) from self-unrolled targets
-  distill_rs.py        line-delay-randomised distillation (negative result, supplementary)
-  make_targets*.py     teacher-target generation for distillation
-  ana_*.py, summ_*.py  analysis scripts (bias gain, leave-one-sequence-out calibration, BS-RSC tables, ...)
-figures/             scripts that produce every figure in the paper from results/
-results/             raw per-clip / per-sequence results (JSON lines) behind every table and figure
-paper/               LaTeX source (CVPR template), figures, bibliography,
-                     paper.pdf (main) and supplementary.pdf as submitted
-docs/research_log.md full chronological research log: every experiment, number and decision
+  rs_eval.py           TUM RS-VI twin GS/RS cameras            std_eval.py     TUM fr1 / TUM-dynamics / Sintel protocol
+  bsrsc_eval.py        BS-RSC real RS/GS video                 rs_synth.py     synthetic-RS dose-response
+  rs_gain.py           bias-gain measurement                   tum_eval.py     line-delay sweep
+  dfrsc_wrap.py        learned RS-correction baseline (DFRSC)  mvrecon_eval.py 7-Scenes point maps
+  make_targets*.py, distill*.py   self-distillation           sintel_rs.py    synthetic RS on Sintel (depth)
+  qual_runtime.py, runtime2.py    qualitative frames, runtime
+  ana_*.py, cmp_rsvi.py           analyses behind the tables (BS-RSC, bias gain, leave-one-sequence-out, students)
+analysis/            summary printers for every result type
+figures/             scripts that redraw every figure of the paper from results/
+scripts/setup_models.sh          third-party model code at the exact commits used
+scripts/reproduce/NN_*.sh        the exact commands of the runs behind the released results, one file per experiment
+tools/reproduce_tables.py        recomputes the main tables from results/ and checks them against the paper
+results/             released per-clip / per-sequence results (JSON lines) behind every table and figure
+configs/             7-Scenes keyframe split
+data/README.md       dataset download and layout
+docs/experiments.md  index: paper table/figure -> run script -> result files -> analysis command
+docs/original_job_commands.txt   every command found in the cluster job logs
 ```
 
-## Setup
-
-Tested with Python 3.11 and PyTorch 2.5 (CUDA 12.4).
+## 1. Check the numbers (CPU only, seconds)
 
 ```bash
-pip install -r requirements.txt
+pip install numpy matplotlib opencv-python-headless
+python tools/reproduce_tables.py      # Tables 1-6 and the bias gain, compared value by value with the paper
+python figures/make_figs.py           # Figs. 1, 3, 5   -> figures/out/
+python figures/fig_method.py          # Fig. 2
+python figures/fig_qual.py            # Fig. 4
+python figures/fig_gain.py            # Fig. 6
 ```
 
-The 3D foundation models are used through their official code and checkpoints. Clone them into `repos/` (or set `PYTHONPATH`):
+`tools/reproduce_tables.py` exits with status 0 only if every checked value matches the printed one. The redrawn figures
+(Figs. 1-3, 5, 6) are pixel-identical to the ones in the paper; Fig. 4 differs only by JPEG re-encoding.
 
-| Model | Code | Checkpoint |
-|---|---|---|
-| π³ / Pi3X | https://github.com/yyfz/Pi3 | `yyfz233/Pi3`, `yyfz233/Pi3X` (Hugging Face) |
-| VGGT | https://github.com/facebookresearch/vggt | `facebook/VGGT-1B` |
-| Depth Anything 3 | https://github.com/ByteDance-Seed/Depth-Anything-3 | `depth-anything/DA3-LARGE-1.1` |
-| CUT3R | https://github.com/CUT3R/CUT3R | `cut3r_512_dpt_4_64.pth` → `ckpt/` |
-| DFRSC (baseline) | https://github.com/ljzycmd/DFRSC | `dfrsc_3f_bsrsc.pth` → `repos/DFRSC/ckpt/` |
-
-`RSU_ROOT` (default `.`) is the working directory that contains `src/`, `repos/`, `ckpt/`, `data/` and `runs/`.
-
-**CUT3R note.** CUT3R gives its pose token the position −1. Without the compiled `curope` CUDA kernel, its pure-PyTorch RoPE fallback indexes out of range. `fm_models.py` patches the fallback to compute angles directly (identical to the CUDA kernel), so no compilation is required.
-
-## Data
-
-| Dataset | Use | Source |
-|---|---|---|
-| TUM RS-VI | twin GS/RS cameras + IMU + mocap (causal study, dose-response, bias gain) | https://cvg.cit.tum.de/data/datasets/rolling-shutter-dataset |
-| TUM RGB-D (fr1) / TUM-dynamics (fr3) | standard pose protocol (Kinect, RS) | https://cvg.cit.tum.de/data/datasets/rgbd-dataset |
-| BS-RSC | real outdoor beam-splitter RS/GS video | https://github.com/ljzycmd/BSRSC |
-| Sintel | GS negative control, synthetic RS | http://sintel.is.tue.mpg.de |
-
-Place them under `data/` (`data/tumrs/dataset-seqX`, `data/tumrgbd/rgbd_dataset_*`, `data/bsrsc/BS-RSC/{train,val,test}`, `data/sintel`).
-
-## Reproducing the main results
+## 2. Re-run the experiments (GPU)
 
 ```bash
-# Twin-camera causal study (Table 1): GS / RS / gyro / self-unrolled, per sequence
-python src/rs_eval.py --seq data/tumrs/dataset-seq1 --model pi3 --clip 16 --stride 2 --hop 30 --out runs/rsvi_pi3.jsonl
-#   + learned baseline and cascade:   --streams cam1d --resid 10,20,30
-
-# Standard TUM protocol (Table 2), consensus line delays 45 us (fr1) / 60 us (dyn)
-python src/std_eval.py --dataset tum_fr1 --model pi3 --dense 1 --delays 0,45e-6 --out runs/std_fr1_pi3.jsonl
-#   + cascade with DFRSC:             --pre dfrsc --delays 0,15e-6,30e-6,45e-6,60e-6
-
-# Real outdoor video (BS-RSC, Table 3), fully uncalibrated
-python src/bsrsc_eval.py --model pi3 --split test --delays 0,20e-6 --dfrsc 1 --out runs/bsrsc_pi3_test.jsonl
-
-# Bias gain (core analysis, Fig. 5)
-python src/rs_gain.py --seq data/tumrs/dataset-seq1 --model pi3 --mult 4 --out runs/gain_pi3.jsonl
-python src/ana_gain.py results/gain_*.jsonl
-
-# Dose-response (Fig. 3)
-python src/rs_synth.py --seq data/tumrs/dataset-seq1 --model pi3 --mults 1,2,4,8 --dfrsc 1 --out runs/rs_synth_seq1_pi3.jsonl
-
-# Leave-one-sequence-out calibration
-python src/ana_loso.py
+conda create -n rsunroll python=3.11 && conda activate rsunroll
+pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt            # peft: pip install --no-deps peft==0.21.2
+bash scripts/setup_models.sh               # Pi3/Pi3X, VGGT, DA3, CUT3R, DFRSC at the commits used in the paper
+# download the datasets as described in data/README.md
+bash scripts/reproduce/01_tum_rsvi.sh      # ... 13_runtime_qualitative_teaser.sh
 ```
 
-All figures are regenerated from `results/` with:
+Each script writes JSON lines to `runs/` with the same names as the files in `results/`; point the analysis commands at
+`runs/` (e.g. `python tools/reproduce_tables.py --results runs`) to compare. The experiments were run on single
+NVIDIA A100 (80 GB) and L40S GPUs; training the TUM RGB-D student in `08_self_distillation.sh` takes about 2 hours on one A100.
+Hugging Face checkpoints are downloaded on first use; CUT3R and DFRSC checkpoints are placed manually (see
+`scripts/setup_models.sh`). Set `RSU_ROOT` if data, checkpoints and repositories live outside the repository.
 
-```bash
-python -c "import figures.make_figs as M; M.fig_teaser(); M.fig_dose(); M.fig_delay()"
-python figures/fig_gain.py
-python figures/fig_method.py
+Minimal use of the method on your own video:
+
+```python
+import numpy as np
+from fm_models import run                      # PYTHONPATH must contain src/ and the model repositories
+from unroll import self_unroll
+# images: list of HxWx3 uint8 RGB frames of a video; times: capture time of each frame (s); K: 3x3 intrinsics
+outs = self_unroll('pi3', images, K, times, line_delay=20e-6, iters=1, full=True)
+# outs[0] = base model, outs[-1] = after self-unrolling; each is the model output dict ('c2w', point maps, ...)
+# plus the angular velocity 'omega' used for the correction
 ```
 
-(run from the repository root; the scripts write into `paper/fig/`).
+## Main results
 
-## Key results (ATE, % of trajectory length, TUM RS-VI, all 10 sequences)
+| | RS penalty (TUM RS-VI, ATE) | self-unrolling, share of the penalty recovered | bias gain b |
+|---|---|---|---|
+| VGGT | +73% | 71% | 0.046 |
+| π³ | +64% | 91% | 0.026 |
+| Pi3X | +86% | 83% | 0.015 |
+| DA3 | +60% | 83% | 0.054 |
 
-| Model | GS camera | RS camera | + gyro | + DFRSC | + self-unrolling |
-|---|---|---|---|---|---|
-| VGGT | 1.51 | 2.61 | 1.80 | 1.91 | 1.83 |
-| π³ | 1.38 | 2.25 | 1.41 | 1.45 | 1.45 |
-| Pi3X | 1.13 | 2.11 | 1.29 | 1.38 | 1.30 |
-| DA3 | 1.51 | 2.42 | 1.65 | 1.52 | 1.66 |
-| CUT3R | 4.42 | 5.71 | 4.62 | 4.69 | 4.59 |
-
-See the paper and `docs/research_log.md` for all benchmarks, ablations, negative results and limitations.
-
-## Building the paper
-
-```bash
-cd paper && latexmk -pdf main.tex
-```
+On the standard TUM fr1 / TUM-dynamics pose protocol, self-unrolling improves all 24 metric entries of the four
+multi-view models; on real BS-RSC video it brings every model closer to its own global-shutter output without any
+calibration target, IMU or ground truth; after the learned DFRSC network it removes the remaining distortion
+(the cascade is best on all averaged metrics). See `docs/experiments.md` for every table and figure.
 
 ## License
 
-All rights reserved. This code is shared privately for review and collaboration only.
+See `LICENSE`. Datasets, model code and checkpoints belong to their respective authors and are not redistributed.

@@ -2,7 +2,7 @@
 Acc / Comp / NC). Keyframes are evaluated; each keyframe's +1 neighbour is fed to the model only for velocity estimation
 (dense self-unrolling). Base run uses the SAME frames (keyframes + neighbours) for a fair comparison, and also keyframes-only.
 usage: python mvrecon_eval.py --npzdir data/7scenes_npz --model pi3 --delays 0,45e-6,60e-6 --out runs/mv7_pi3.jsonl"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, glob, json, numpy as np, cv2
 sys.path.insert(0, ROOT + '/src')
 import open3d as o3d

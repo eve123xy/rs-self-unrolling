@@ -2,7 +2,7 @@
 RS synthesised by rotation-only per-row warp driven by GT angular velocity (readout = mult x 30 ms at 24 fps clip timing).
 Evaluates GS / RS / RS+self-unroll: depth AbsRel & delta<1.25 (per-sequence median scale), and ATE (Sim3).
 usage: python sintel_rs.py --model pi3 --mults 1,2 --out runs/sintelrs_pi3.jsonl"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, json, numpy as np, cv2, torch
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

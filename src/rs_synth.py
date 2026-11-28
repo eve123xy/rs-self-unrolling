@@ -2,7 +2,7 @@
 RS images are synthesised (rotation-only, gyro-driven) with line delay = m * 29.47us. For each m we evaluate
 GS, RS, RS+self-unroll (iters), RS+oracle(gyro) unroll.
 usage: python rs_synth.py --seq data/tumrs/dataset-seq1 --model pi3 --mults 1,2,4,8 --out runs/rs_synth_seq1_pi3.jsonl"""
-import os as _os; ROOT = _os.environ.get('RSU_ROOT', '.')
+import os as _os; ROOT = _os.environ.get('RSU_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import argparse, os, sys, json, numpy as np, cv2, torch, yaml
 sys.path.insert(0, ROOT + '/src')
 from fm_models import run

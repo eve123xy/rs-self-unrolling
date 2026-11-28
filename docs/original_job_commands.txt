@@ -1,0 +1,276 @@
+# Every job command found in the cluster logs (normalised paths), including superseded and exploratory runs.
+python src/std_eval.py --dataset bonn --model pi3 --delays 0 --out runs/bonnTM_none.jsonl
+python src/std_eval.py --dataset bonn --model pi3 --delays 0 --out runs/bonnTM_right.jsonl
+python src/std_eval.py --dataset bonn --model pi3 --delays 0 --out runs/bonnTM_rightinv.jsonl
+python src/bsrsc_eval.py --model da3 --split test --dfrsc 1 --out runs/bsrsc/bsrsc_da3_test.jsonl
+python src/bsrsc_eval.py --model da3 --split val --dfrsc 1 --out runs/bsrsc/bsrsc_da3_val.jsonl
+python src/bsrsc_eval.py --model pi3 --split test --dfrsc 1 --out runs/bsrsc/bsrsc_pi3_test.jsonl
+python src/bsrsc_eval.py --model pi3 --split val --dfrsc 1 --out runs/bsrsc/bsrsc_pi3_val.jsonl
+python src/bsrsc_eval.py --model pi3x --split test --dfrsc 1 --out runs/bsrsc/bsrsc_pi3x_test.jsonl
+python src/bsrsc_eval.py --model pi3x --split val --dfrsc 1 --out runs/bsrsc/bsrsc_pi3x_val.jsonl
+python src/bsrsc_eval.py --model vggt --split test --dfrsc 1 --out runs/bsrsc/bsrsc_vggt_test.jsonl
+python src/bsrsc_eval.py --model vggt --split val --dfrsc 1 --out runs/bsrsc/bsrsc_vggt_val.jsonl
+python src/bsrsc_eval.py --model da3 --split test --dfrsc 1 --out runs/bsrsc_da3_test.jsonl
+python src/bsrsc_eval.py --model da3 --split val --dfrsc 1 --out runs/bsrsc_da3_val.jsonl
+python src/bsrsc_eval.py --model pi3 --split test --dfrsc 1 --out runs/bsrsc_pi3_test.jsonl
+python src/bsrsc_eval.py --model pi3 --split val --dfrsc 1 --out runs/bsrsc_pi3_val.jsonl
+python src/bsrsc_eval.py --model pi3x --split test --dfrsc 1 --out runs/bsrsc_pi3x_test.jsonl
+python src/bsrsc_eval.py --model pi3x --split val --dfrsc 1 --out runs/bsrsc_pi3x_val.jsonl
+python src/bsrsc_eval.py --model vggt --split test --dfrsc 1 --out runs/bsrsc_vggt_test.jsonl
+python src/bsrsc_eval.py --model vggt --split val --dfrsc 1 --out runs/bsrsc_vggt_val.jsonl
+python src/bsrsc_eval.py --model cut3r --split test --delays 0,20e-6 --dfrsc 1 --out runs/bsrsc/bsrsc_cut3r_test.jsonl
+python src/bsrsc_eval.py --model cut3r --split val --delays 0,20e-6 --dfrsc 1 --out runs/bsrsc/bsrsc_cut3r_val.jsonl
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model cut3r --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_cut3r.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model cut3r --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_cut3r.jsonl; done
+python src/std_eval.py --dataset tum_dyn --model cut3r --dense 1 --iters 2 --delays 0,60e-6 --out runs/c3_dyn.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --iters 1 --delays 0,45e-6 --out runs/c3_fr1.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --iters 2 --delays 0,45e-6 --out runs/c3_fr1.jsonl
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model cut3r --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_cut3r.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model cut3r --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_cut3r.jsonl; done
+python src/bsrsc_eval.py --model da3 --split test --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_da3_test.jsonl
+python src/bsrsc_eval.py --model da3 --split val --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_da3_val.jsonl
+python src/bsrsc_eval.py --model pi3 --split test --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_pi3_test.jsonl
+python src/bsrsc_eval.py --model pi3 --split val --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_pi3_val.jsonl
+python src/bsrsc_eval.py --model pi3x --split test --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_pi3x_test.jsonl
+python src/bsrsc_eval.py --model pi3x --split val --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_pi3x_val.jsonl
+python src/bsrsc_eval.py --model vggt --split test --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_vggt_test.jsonl
+python src/bsrsc_eval.py --model vggt --split val --pre dfrsc --delays 0,5e-6,10e-6,15e-6,20e-6,30e-6 --out runs/casc_bsrsc_vggt_val.jsonl
+python src/bsrsc_eval.py --model da3 --split test --omega models:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cm_bsrsc_da3_test.jsonl
+python src/bsrsc_eval.py --model da3 --split val --omega models:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cm_bsrsc_da3_val.jsonl
+python src/bsrsc_eval.py --model da3 --split test --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_da3_test.jsonl
+python src/bsrsc_eval.py --model da3 --split val --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_da3_val.jsonl
+python src/bsrsc_eval.py --model pi3 --split test --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_pi3_test.jsonl
+python src/bsrsc_eval.py --model pi3 --split val --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_pi3_val.jsonl
+python src/bsrsc_eval.py --model pi3x --split test --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_pi3x_test.jsonl
+python src/bsrsc_eval.py --model pi3x --split val --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_pi3x_val.jsonl
+python src/bsrsc_eval.py --model vggt --split test --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_vggt_test.jsonl
+python src/bsrsc_eval.py --model vggt --split val --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,20e-6 --out runs/cmf_bsrsc_vggt_val.jsonl
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_da3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_da3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_pi3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_pi3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_pi3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_pi3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_pi3x.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_pi3x.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_vggt.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --streams cam1d --resid 10,20,30 --out runs/casc_rsvi_vggt.jsonl; done
+python src/std_eval.py --dataset tum_dyn --model da3 --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_dyn_da3.jsonl
+python src/std_eval.py --dataset tum_dyn --model da3 --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_dyn_da3.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_dyn_vggt.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_dyn_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model da3 --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_fr1_da3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model da3 --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_fr1_da3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_fr1_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_tum_fr1_vggt.jsonl
+python src/std_eval.py --dataset tum_dyn --model da3 --delays 0 --pre dfrsc --out runs/dfr_dyn_da3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3 --delays 0 --pre dfrsc --out runs/dfr_dyn_pi3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3x --delays 0 --pre dfrsc --out runs/dfr_dyn_pi3x.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --delays 0 --pre dfrsc --out runs/dfr_dyn_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model da3 --delays 0 --pre dfrsc --out runs/dfr_fr1_da3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3 --delays 0 --pre dfrsc --out runs/dfr_fr1_pi3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3x --delays 0 --pre dfrsc --out runs/dfr_fr1_pi3x.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --delays 0 --pre dfrsc --out runs/dfr_fr1_vggt.jsonl
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_da3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_da3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_pi3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_pi3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_pi3x.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_pi3x.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_vggt.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --streams cam1d --out runs/dfr_rsvi_vggt.jsonl; done
+python src/distill.py --targets $RSU_ROOT/data/distill_rsvi --steps 1000 --lr 3e-5 --nframes 8 --accum 2 --out $RSU_ROOT/ckpt/pi3_rsd_rsvi2
+python src/distill.py --targets $RSU_ROOT/data/distill_rsvi --steps 2000 --nframes 8 --accum 2 --out $RSU_ROOT/ckpt/pi3_rsd_rsvi || python src/distill.py --targets $RSU_ROOT/data/distill_rsvi --steps 2000 --nframes 6 --accum 3 --out $RSU_ROOT/ckpt/pi3_rsd_rsvi
+RS_BORDER=replicate python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model pi3 --mults 1,2,4,8 --dfrsc 1 --out runs/rs_synthR_seq1_pi3.jsonl
+RS_BORDER=replicate python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model vggt --mults 1,2,4,8 --dfrsc 1 --out runs/rs_synthR_seq1_vggt.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model da3 --mults 1,2,4,8 --dfrsc 1 --out runs/rs_synth_seq1_da3.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model da3 --mults 1,2,4,8 --dfrsc 1 --out runs/rs_synth_seq1_da3.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model pi3 --mults 1,2,4,8 --dfrsc 1 --base 0 --out runs/rs_synth_dfr_seq1_pi3.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model pi3 --mults 1,2,4,8 --dfrsc 1 --base 0 --out runs/rs_synth_dfr_seq1_pi3.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model vggt --mults 1,2,4,8 --dfrsc 1 --base 0 --out runs/rs_synth_dfr_seq1_vggt.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model vggt --mults 1,2,4,8 --dfrsc 1 --base 0 --out runs/rs_synth_dfr_seq1_vggt.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model pi3x --mults 1,2,4,8 --dfrsc 1 --out runs/rs_synth_seq1_pi3x.jsonl
+python src/rs_synth.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model pi3x --mults 1,2,4,8 --dfrsc 1 --out runs/rs_synth_seq1_pi3x.jsonl
+for sp in test val; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd_rand_best python src/bsrsc_eval.py --model pi3_rsd --ref_model pi3 --split $sp --delays 0,20e-6 --out runs/drs_bsrsc_$sp.jsonl; done
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd_rand_best python src/std_eval.py --dataset tum_dyn --model pi3_rsd --dense 1 --iters 1 --delays 0,60e-6 --out runs/drs_dyn.jsonl
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd_rand_best python src/std_eval.py --dataset tum_fr1 --model pi3_rsd --dense 1 --iters 1 --delays 0,45e-6 --out runs/drs_fr1.jsonl
+for s in seq6 seq7 seq8 seq9 seq10; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd_rand_best python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/drs_rsvi.jsonl; done
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd_rand_best python src/std_eval.py --dataset sintel --model pi3_rsd --delays 0 --out runs/drs_sintel.jsonl
+python src/distill_rs.py --targets $RSU_ROOT/data/distill_gs --steps 3000 --lr 5e-5 --out $RSU_ROOT/ckpt/pi3_rsd_rand
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python src/distill_rs.py --targets $RSU_ROOT/data/distill_gs --steps 3000 --lr 5e-5 --out $RSU_ROOT/ckpt/pi3_rsd_rand
+python src/rs_gain.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model da3 --mult 4 --calib $RSU_ROOT/data/tumrs/camchain-calibration-equidistant4_camimu_dataset-calib-imu1.yaml --out runs/gain_da3.jsonl
+python src/rs_gain.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model pi3x --mult 4 --calib $RSU_ROOT/data/tumrs/camchain-calibration-equidistant4_camimu_dataset-calib-imu1.yaml --out runs/gain_pi3x.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3 --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,60e-6 --out runs/cmf_dyn_pi3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3x --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,60e-6 --out runs/cmf_dyn_pi3x.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,60e-6 --out runs/cmf_dyn_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3 --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,45e-6 --out runs/cmf_fr1_pi3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3x --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,45e-6 --out runs/cmf_fr1_pi3x.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,45e-6 --out runs/cmf_fr1_vggt.jsonl
+python -c "import torch;print(torch.cuda.is_available())"
+python src/std_eval.py --dataset tum_fr1 --model pi3 --delays 0,60e-6 --out runs/jtest_pi3.jsonl
+python src/mvrecon_eval.py --npzdir $RSU_ROOT/data/7scenes_npz --model da3 --delays 0,45e-6,60e-6 --out runs/mv7_da3.jsonl
+python src/mvrecon_eval.py --npzdir $RSU_ROOT/data/7scenes_npz --model pi3 --delays 0,45e-6,60e-6 --out runs/mv7_pi3.jsonl
+python src/mvrecon_eval.py --npzdir $RSU_ROOT/data/7scenes_npz --model pi3x --delays 0,45e-6,60e-6 --out runs/mv7_pi3x.jsonl
+python src/mvrecon_eval.py --npzdir $RSU_ROOT/data/7scenes_npz --model vggt --delays 0,45e-6,60e-6 --out runs/mv7_vggt.jsonl
+python src/omega_agree.py
+python src/qual_runtime.py --out runs/qual_runtime
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_da3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_da3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3x.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3x.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_vggt.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_vggt.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_da3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_da3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_da3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model da3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_da3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3 --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3x.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3x --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_pi3x.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_vggt.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model vggt --clip 16 --stride 2 --hop 30 --self_iters 2 --out runs/rsvi_vggt.jsonl; done
+python src/runtime2.py --out runs/qual_runtime
+python src/std_eval.py --dataset sintel --model da3 --delays 0,30e-6,60e-6,90e-6 --out runs/sintel_da3.jsonl
+python src/std_eval.py --dataset sintel --model pi3 --delays 0,30e-6,60e-6,90e-6 --out runs/sintel_pi3.jsonl
+python src/std_eval.py --dataset sintel --model pi3x --delays 0,30e-6,60e-6,90e-6 --out runs/sintel_pi3x.jsonl
+python src/std_eval.py --dataset sintel --model vggt --delays 0,30e-6,60e-6,90e-6 --out runs/sintel_vggt.jsonl
+python src/sintel_rs.py --model da3 --mults 1,2 --out runs/sintelrs_da3.jsonl
+python src/sintel_rs.py --model pi3 --mults 1,2 --out runs/sintelrs_pi3.jsonl
+python src/sintel_rs.py --model pi3x --mults 1,2 --out runs/sintelrs_pi3x.jsonl
+python src/sintel_rs.py --model pi3x --mults 1,2 --out runs/sintelrs_pi3x.jsonl
+python src/sintel_rs.py --model vggt --mults 1,2 --out runs/sintelrs_vggt.jsonl
+python src/sintel_rs.py --model vggt --mults 1,2 --out runs/sintelrs_vggt.jsonl
+for s in seq6 seq7 seq8 seq9 seq10; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd_rsvi python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu2_rsvi.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd_rsvi2_best python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu2_rsvi.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu_rsvi.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu_rsvi.jsonl; done
+for s in seq1 seq2 seq3 seq4 seq5; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu_rsvi.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu_rsvi.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu_rsvi.jsonl; done
+for s in seq6 seq7 seq8 seq9 seq10; do RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/rs_eval.py --seq $RSU_ROOT/data/tumrs/dataset-$s --model pi3_rsd --clip 16 --stride 2 --hop 30 --self_iters 1 --out runs/stu_rsvi.jsonl; done
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/std_eval.py --dataset sintel --model pi3_rsd --delays 0 --out runs/stu_sintel.jsonl; RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/sintel_rs.py --model pi3_rsd --mults 1,2 --out runs/stu_sintelrs.jsonl
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/std_eval.py --dataset sintel --model pi3_rsd --delays 0 --out runs/stu_sintel.jsonl; RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/sintel_rs.py --model pi3_rsd --mults 1,2 --out runs/stu_sintelrs.jsonl
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/std_eval.py --dataset sintel --model pi3_rsd --delays 0 --out runs/stu_sintel.jsonl; RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/sintel_rs.py --model pi3_rsd --mults 1,2 --out runs/stu_sintelrs.jsonl
+python src/dump_teaser.py --seq $RSU_ROOT/data/tumrs/dataset-seq10 --s0 870 --model pi3 --out runs/teaser_seq10_870.npz; python src/dump_teaser.py --seq $RSU_ROOT/data/tumrs/dataset-seq9 --s0 330 --model pi3 --out runs/teaser_seq9_330.npz
+python src/make_targets_gs.py --source bsrsc --split train --hop 5 --out $RSU_ROOT/data/distill_gs/bsrsc.npz
+python src/make_targets_gs.py --source rsvi --seqs seq1,seq2,seq3,seq4,seq5 --hop 10 --maxclips 150 --out $RSU_ROOT/data/distill_gs/rsvi.npz
+python src/make_targets_rsvi.py --seq $RSU_ROOT/data/tumrs/dataset-seq1 --model pi3 --maxclips 150 --out $RSU_ROOT/data/distill_rsvi/seq1.npz
+python src/make_targets_rsvi.py --seq $RSU_ROOT/data/tumrs/dataset-seq2 --model pi3 --maxclips 150 --out $RSU_ROOT/data/distill_rsvi/seq2.npz
+python src/make_targets_rsvi.py --seq $RSU_ROOT/data/tumrs/dataset-seq3 --model pi3 --maxclips 150 --out $RSU_ROOT/data/distill_rsvi/seq3.npz
+python src/make_targets_rsvi.py --seq $RSU_ROOT/data/tumrs/dataset-seq4 --model pi3 --maxclips 150 --out $RSU_ROOT/data/distill_rsvi/seq4.npz
+python src/make_targets_rsvi.py --seq $RSU_ROOT/data/tumrs/dataset-seq5 --model pi3 --maxclips 150 --out $RSU_ROOT/data/distill_rsvi/seq5.npz
+python src/advio_eval.py --zip data/advio/advio-05.zip --model pi3 --maxclips 6 --readouts 15,30 --out runs/advtest2.jsonl
+python src/advio_eval.py --zip data/advio/advio-01.zip --model pi3 --maxclips 4 --readouts 30 --gtconv gl --out runs/advtest_gl.jsonl
+python src/advio_eval.py --zip data/advio/advio-01.zip --model pi3 --maxclips 4 --readouts 30 --gtconv opencv --out runs/advtest_opencv.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 0 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c0.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 0 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c0.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 0 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c0.jsonl
+TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 0 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c0.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 1 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c1.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 1 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c1.jsonl
+python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 1 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c1.jsonl
+TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 1 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c1.jsonl
+TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 python src/std_eval.py --dataset tum_fr1 --model cut3r --dense 1 --causal 1 --delays 0,45e-6,60e-6,75e-6 --out runs/c3_fr1_c1.jsonl
+cd repos/CUT3R && PYTHONPATH=src TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 python demo.py --model_path $RSU_ROOT/ckpt/cut3r_512_dpt_4_64.pth --seq_path $RSU_ROOT/tmp_c3 --size 512 --output_dir $RSU_ROOT/tmp_c3_out 2>&1 | tail -8
+cd repos/CUT3R && TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 python demo.py --model_path $RSU_ROOT/ckpt/cut3r_512_dpt_4_64.pth --seq_path $RSU_ROOT/tmp_c3 --size 512 --output_dir $RSU_ROOT/tmp_c3_out 2>&1 | tail -15
+for ds in tum_fr1 tum_dyn; do python src/std_eval.py --dataset $ds --model pi3 --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_${ds}_pi3.jsonl; done
+for ds in tum_fr1 tum_dyn; do python src/std_eval.py --dataset $ds --model pi3x --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_${ds}_pi3x.jsonl; done
+for ds in tum_fr1 tum_dyn; do python src/std_eval.py --dataset $ds --model pi3x --dense 1 --pre dfrsc --iters 1 --delays 0,15e-6,30e-6,45e-6,60e-6 --out runs/casc_${ds}_pi3x.jsonl; done
+python src/distill.py --targets data/distill --steps 3000 --nframes 8 --accum 2 --out ckpt/pi3_rsd
+python src/distill.py --targets data/distill --steps 3000 --nframes 8 --accum 2 --out ckpt/pi3_rsd
+python src/distill.py --targets data/distill --steps 300 --nframes 8 --accum 2 --out ckpt/pi3_rsd_smoke
+bash runs/fall_batch.sh
+python src/std_eval.py --dataset tum_fr1 --model pi3 --dense 1 --omega flow --delays 0,45e-6,60e-6,75e-6 --out runs/flow_fr1_pi3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --dense 1 --omega flow --delays 0,45e-6,60e-6,75e-6 --out runs/flow_fr1_vggt.jsonl
+python src/rs_gain.py --seq data/tumrs/dataset-seq1 --model pi3 --mult 4 --out runs/gain_pi3.jsonl
+python src/rs_gain.py --seq data/tumrs/dataset-seq1 --model vggt --mult 4 --out runs/gain_vggt.jsonl
+python src/probe_equiv.py --video repos/Pi3/examples/skating.mp4 --maxf 16 --model pi3
+for m in pi3 vggt; do python src/rs_eval.py --seq data/tumrs/dataset-seq1 --model $m --clip 16 --stride 2 --hop 30 --out runs/rs_seq1.jsonl; done
+python src/rs_eval.py --seq data/tumrs/dataset-seq1 --model pi3 --clip 16 --stride 2 --hop 30 --line_delay 29.4737e-6 --out runs/rs_seq1_corr_pos.jsonl; python src/rs_eval.py --seq data/tumrs/dataset-seq1 --model pi3 --clip 16 --stride 2 --hop 30 --line_delay -29.4737e-6 --out runs/rs_seq1_corr_neg.jsonl
+python src/rs_eval.py --seq data/tumrs/dataset-seq1 --model pi3 --clip 16 --stride 2 --hop 30 --line_delay=-29.4737e-6 --out runs/rs_seq1_corr_neg.jsonl
+for m in pi3 vggt; do python src/rs_eval.py --seq data/tumrs/dataset-seq1 --model $m --clip 16 --stride 2 --hop 30 --self_iters 3 --out runs/rs_seq1_self_$m.jsonl; done
+python src/rs_synth.py --seq data/tumrs/dataset-seq1 --model pi3 --mults 1,2,4,8 --out runs/rs_synth_seq1_pi3.jsonl
+python src/rs_synth.py --seq data/tumrs/dataset-seq1 --model vggt --mults 1,2,4,8 --out runs/rs_synth_seq1_vggt.jsonl
+python src/rs_synth.py --seq data/tumrs/dataset-seq1 --model pi3 --mults 1,2,4,8 --out runs/rs_synth_seq1_pi3.jsonl
+python src/rs_synth.py --seq data/tumrs/dataset-seq1 --model vggt --mults 1,2,4,8 --out runs/rs_synth_seq1_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3 --mode 6dof --delays 0,45e-6,60e-6,75e-6 --out runs/std6_fr1_pi3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --mode 6dof --delays 0,45e-6,60e-6,75e-6 --out runs/std6_fr1_vggt.jsonl
+python src/std_eval.py --dataset tum_dyn --model da3 --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_dyn_da3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3 --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_dyn_pi3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3x --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_dyn_pi3x.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_dyn_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model da3 --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_fr1_da3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3 --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_fr1_pi3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3x --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_fr1_pi3x.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3x --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_fr1_pi3x.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --dense 1 --delays 0,45e-6,60e-6,75e-6 --out runs/stdD_fr1_vggt.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3 --delays 0,30e-6,45e-6,60e-6,75e-6,90e-6 --out runs/std_dyn_pi3.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --delays 0,30e-6,45e-6,60e-6,75e-6,90e-6 --out runs/std_dyn_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model da3 --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_da3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model mapanything --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_mapanything.jsonl
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python src/std_eval.py --dataset tum_fr1 --model mapanything --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_mapanything.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3 --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_pi3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3 --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_pi3.jsonl
+python src/std_eval.py --dataset tum_fr1 --model pi3x --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_pi3x.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_vggt.jsonl
+python src/std_eval.py --dataset tum_fr1 --model vggt --delays 0,45e-6,60e-6,75e-6 --out runs/std_fr1_vggt.jsonl
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/std_eval.py --dataset tum_dyn --model pi3_rsd --dense 1 --delays 0,60e-6 --out runs/stuD_tum_dyn.jsonl
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/std_eval.py --dataset tum_fr1 --model pi3_rsd --dense 1 --delays 0,60e-6 --out runs/stuD_tum_fr1.jsonl
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/std_eval.py --dataset tum_dyn --model pi3_rsd --delays 0 --out runs/stu_tum_dyn.jsonl
+RSD_CKPT=$RSU_ROOT/ckpt/pi3_rsd python src/std_eval.py --dataset tum_fr1 --model pi3_rsd --delays 0 --out runs/stu_tum_fr1.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_360 --model pi3 --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_360_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_360 --model vggt --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_360_vggt.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk2 --model pi3 --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_desk2_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk2 --model vggt --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_desk2_vggt.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk --model pi3 --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_desk_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk --model vggt --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_desk_vggt.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_room --model pi3 --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_room_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_room --model vggt --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_room_vggt.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_xyz --model pi3 --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_xyz_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_xyz --model vggt --delays=-30e-6,0,30e-6,45e-6,60e-6,75e-6,90e-6,120e-6 --out runs/sw_xyz_vggt.jsonl
+TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 CUDA_LAUNCH_BLOCKING=1 python src/test_cut3r.py
+TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 CUDA_LAUNCH_BLOCKING=1 python src/test_cut3r.py
+python src/std_eval.py --dataset tum_fr1 --model da3 --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,45e-6 --out runs/cmf_fr1_da3.jsonl; python src/std_eval.py --dataset tum_dyn --model da3 --dense 1 --iters 1 --omega modelsf:pi3,pi3x,vggt,da3 --delays 0,60e-6 --out runs/cmf_dyn_da3.jsonl
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_floor --delay 45e-6 --model pi3 --maxclips 100 --out data/distill/freiburg1_floor.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_plant --delay 45e-6 --model pi3 --maxclips 100 --out data/distill/freiburg1_plant.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_rpy --delay 45e-6 --model pi3 --maxclips 100 --out data/distill/freiburg1_rpy.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_teddy --delay 45e-6 --model pi3 --maxclips 100 --out data/distill/freiburg1_teddy.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg2_360_hemisphere --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg2_360_hemisphere.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg2_desk --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg2_desk.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg2_pioneer_360 --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg2_pioneer_360.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg2_rpy --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg2_rpy.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg2_xyz --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg2_xyz.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg3_long_office_household --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg3_long_office_household.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg3_nostructure_texture_near_withloop --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg3_nostructure_texture_near_withloop.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg3_structure_texture_near --delay 60e-6 --model pi3 --maxclips 100 --out data/distill/freiburg3_structure_texture_near.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_plant --delay 45e-6 --model pi3 --maxclips 80 --out data/distill/fr1_plant.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_teddy --delay 45e-6 --model pi3 --maxclips 80 --out data/distill/fr1_teddy.npz
+python src/make_targets.py --seq data/tumtrain/rgbd_dataset_freiburg1_floor --delay 45e-6 --model pi3 --maxclips 40 --out data/distill/fr1_floor.npz
+python src/tts2view.py --bench megadepth --model pi3 --limit 300 --out runs/tts_md_pi3_300.npz
+python src/tts2view.py --bench megadepth --model pi3 --limit 300 --out runs/tts_md_pi3_300.npz
+python src/tts2view.py --bench megadepth --model vggt --limit 300 --out runs/tts_md_vggt_300.npz
+python src/tts2view.py --bench megadepth --model vggt --limit 300 --out runs/tts_md_vggt_300.npz
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk --model pi3 --delays 0,15e-6,30e-6,45e-6,60e-6,90e-6 --out runs/tum_desk_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk --model vggt --delays 0,15e-6,30e-6,45e-6,60e-6,90e-6 --out runs/tum_desk_vggt.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk --model pi3 --delays=-60e-6,-30e-6 --out runs/tum_desk_ctl_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk --model vggt --delays=-60e-6,-30e-6 --out runs/tum_desk_ctl_vggt.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk2 --model pi3 --delays 0,45e-6,60e-6,75e-6 --out runs/tum_desk2_pi3.jsonl
+python src/tum_eval.py --seq data/tumrgbd/rgbd_dataset_freiburg1_desk2 --model vggt --delays 0,45e-6,60e-6,75e-6 --out runs/tum_desk2_vggt.jsonl
+python src/std_eval.py --dataset tum_dyn --model da3 --dense 1 --delays 0,60e-6 --out runs/vd_dyn_da3.jsonl
+python src/std_eval.py --dataset tum_dyn --model da3 --dense 1 --delays 0,60e-6 --out runs/vd_dyn_da3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3 --dense 1 --delays 0,60e-6 --out runs/vd_dyn_pi3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3 --dense 1 --delays 0,60e-6 --out runs/vd_dyn_pi3.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3x --dense 1 --delays 0,60e-6 --out runs/vd_dyn_pi3x.jsonl
+python src/std_eval.py --dataset tum_dyn --model pi3x --dense 1 --delays 0,60e-6 --out runs/vd_dyn_pi3x.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --dense 1 --delays 0,60e-6 --out runs/vd_dyn_vggt.jsonl
+python src/std_eval.py --dataset tum_dyn --model vggt --dense 1 --delays 0,60e-6 --out runs/vd_dyn_vggt.jsonl
+python src/zoom_probe.py --videos repos/Pi3/examples/skating.mp4,repos/Pi3/examples/skiing.mp4,repos/Pi3/examples/parkour_long.mp4,repos/Pi3/examples/room/rgb,repos/Pi3/examples/house,repos/Pi3/examples/valley,repos/Pi3/examples/man_walking_long --models pi3,pi3x,vggt --out runs/zoom1.jsonl
+python src/zoom_seq_probe.py --model pi3 --k 2 --n 32 --out runs/zoomseq_pi3.jsonl
+python src/zoom_seq_probe.py --model pi3 --k 2 --n 32 --out runs/zoomseq_pi3.jsonl
+python src/zoom_seq_probe.py --model vggt --k 2 --n 32 --out runs/zoomseq_vggt.jsonl
+python src/zoom_seq_probe.py --model vggt --k 2 --n 32 --out runs/zoomseq_vggt.jsonl

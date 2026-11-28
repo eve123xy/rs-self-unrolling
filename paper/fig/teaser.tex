@@ -1,6 +1,0 @@
-\begin{strip}
-\centering
-\includegraphics[width=\textwidth]{fig/teaser.pdf}
-\captionof{figure}{\textbf{3D foundation models are blind to the rolling shutter.} (a,b) A handheld clip from TUM RS-VI recorded by a rolling-shutter (RS) camera and reconstructed by $\pi^3$. Points are coloured by their distance to the reconstruction from a hardware-synchronised global-shutter (GS) twin camera. Blue: predicted camera path; dashed: ground truth. Rolling shutter more than doubles the camera error (GS twin: $1.4$\,cm) and bends the geometry by $9.6$\,cm (median). \emph{Self-unrolling} reads the camera's angular velocity off the model's own predictions, removes the row-wise distortion and re-infers, with no training and no IMU. (c) The same holds for all four multi-view models: RS inflates trajectory error by $60$--$86\%$, and self-unrolling recovers most of it.}
-\label{fig:teaser}
-\end{strip}
