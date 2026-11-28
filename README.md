@@ -95,4 +95,6 @@ calibration target, IMU or ground truth; after the learned DFRSC network it remo
 
 ## License
 
-See `LICENSE`. Datasets, model code and checkpoints belong to their respective authors and are not redistributed.
+The code is released under the [MIT License](LICENSE). Datasets, third party model code and checkpoints belong to their respective authors, keep their own licenses, and are not redistributed here.
+
+If you use this code, please cite the paper (citation will be added once the review at Image and Vision Computing is complete).
