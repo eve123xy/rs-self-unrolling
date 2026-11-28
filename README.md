@@ -1,5 +1,10 @@
 # 3D Foundation Models Are Blind to Time: Training-Free Rolling-Shutter Self-Unrolling
 
+[![Journal](https://img.shields.io/badge/Submitted%20to-Image%20and%20Vision%20Computing-0C7DBB?style=flat-square)](https://www.sciencedirect.com/journal/image-and-vision-computing)
+![Status](https://img.shields.io/badge/Status-Under%20Review-orange?style=flat-square)
+
+> Submitted to **Image and Vision Computing (IVC)**, Elsevier. Currently under review.
+
 Code and results for the paper. Feed-forward 3D foundation models (VGGT, π³, Pi3X, Depth Anything 3, CUT3R) treat every
 frame as a global-shutter image, but most cameras read the image out row by row (rolling shutter, RS). We measure how
 much RS hurts these models, show that their inter-frame motion estimate is almost unaffected by RS (bias gain
