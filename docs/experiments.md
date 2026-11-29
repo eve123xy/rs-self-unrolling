@@ -35,5 +35,4 @@ Result keys (JSON lines, one record per clip or sequence):
   `absrel`, `d1`) plus the calibration scores.
 - `rs_synth.py`: `GS`, `RSx<k>`, `RSx<k>_self2`, `RSx<k>_oracle`, `RSx<k>_dfrsc` for readout multipliers k = 1, 2, 4, 8.
 
-`docs/original_job_commands.txt` lists every command found in the cluster job logs, including superseded and
-exploratory runs; the `scripts/reproduce/*.sh` files contain only the runs behind the released results.
+The `scripts/reproduce/*.sh` files contain exactly the runs behind the released results.

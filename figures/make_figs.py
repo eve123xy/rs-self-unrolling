@@ -1,6 +1,10 @@
-"""Paper figures (static PDF). Run from the repository root: python figures/make_figs.py  ->  figures/out/*.pdf
- Palette: validated categorical slots (light): blue, orange, aqua, yellow.
-Contrast relief: every series also has a distinct marker + line style + legend entry."""
+"""Figures 1, 3 and 5 of the paper (vector PDF).
+
+Run from the repository root:  python figures/make_figs.py
+Output: figures/out/*.pdf
+
+Each model uses a fixed colour together with a distinct marker and line style,
+so that all curves remain distinguishable in greyscale print."""
 import json, glob, os, numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

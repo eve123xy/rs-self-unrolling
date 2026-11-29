@@ -1,4 +1,4 @@
-"""Fig. 4: qualitative BS-RSC frame (raw RS / self-unrolled / GS twin) with a common straight guide line.
+"""Figure 4: qualitative BS-RSC frame (raw RS / self-unrolled / GS twin) with a common straight guide line.
 Inputs: results/qualitative/qual1_Scene65_f35_{rs,ours,gs}.png (written by src/qual_runtime.py). Output: figures/out/qual_bsrsc.jpg"""
 import os, cv2, numpy as np
 os.makedirs('figures/out', exist_ok=True)

@@ -1,5 +1,8 @@
-"""Fig. 2, method overview. Run from the repository root: python figures/fig_method.py.
-Method overview (single column): self-unrolling loop + consensus line-delay calibration + optional learned pre-correction."""
+"""Figure 2: method overview.
+
+Self-unrolling loop, consensus line-delay calibration and optional learned pre-correction.
+Run from the repository root:  python figures/fig_method.py
+"""
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle, Arc

@@ -1,6 +1,10 @@
+"""Figure 6: bias gain of the angular velocity estimate.
+
+Residual rolling shutter injected into the input (x axis) against the resulting change in the
+model's own angular velocity estimate (y axis). Full leakage would follow the diagonal; the
+slope is the bias gain b. Run from the repository root:  python figures/fig_gain.py
+"""
 import os
-"""Core-insight figure: residual RS left in the input (injected) vs. the change it causes in the model's own angular-velocity
-estimate. Full leakage would follow the diagonal; 3DFMs stay near zero (bias gain b = slope)."""
 import json, numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
